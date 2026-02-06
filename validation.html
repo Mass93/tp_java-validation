@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body> 
+
+   <div class="login-box">
+  <h2>formulaire</h2>
+   <!-- Formulaire -->
+    <form action="" id="formulaire">
+
+        <div class="user-box">
+            <label for=""></label>
+            <input type="text"  id="email" placeholder="entrer l'email">
+            <input type="tel" name="tel" id="tel" placeholder="entrer le numero de telephone">
+            <input type="text"  id="password" placeholder="entrer le mot de passe">
+            <button type ="submit">connexion</button>
+            <p id="message"></p>
+          </div>
+    </form>
+
+
+<script>
+
+    const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+    function validate(email, password) {
+    const emailValid = emailRegex.test(email);
+    const passwordValid = passwordRegex.test(password);
+
+    return {
+        emailValid,
+        passwordValid
+    };
+    }
+
+        let form = document.getElementById("formulaire");
+
+        form.addEventListener("submit",function(event){
+         event.preventDefault();
+
+        let tel = document.getElementById("tel").value;
+        let message = document.getElementById("message");
+
+        if(tel.length < 9){
+            message.innerText ="Numero de telephone invalide";
+            message.style.color = "red";
+        }else{
+
+            message.innerText = "Donnees valide";
+            message.style.color ="green";
+        }
+
+        
+       });
+
+</script>
+</body>
+</html>
